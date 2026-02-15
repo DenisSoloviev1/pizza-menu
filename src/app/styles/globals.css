@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@config "../../../tailwind.config.ts";
+
+@theme {
+  /* bg */
+  --color-page: #ffffff;
+  --color-page2: #f8f6f3;
+  --color-page-black: #000000;
+
+  /* content */
+  --color-content1: #ffffff;
+  --color-content2: #eff0f1;
+  --color-content3: #313945;
+
+  /* fg */
+  --color-foreground: #000000;
+  --color-foreground-inverted: #ffffff;
+  --color-foreground-neutral: #848a9a;
+  --color-foreground-soft: #82909f;
+  --color-foreground-accent: #e52d2d;
+
+  /* divider */
+  --color-divider: #1d2228;
+
+  /* button */
+  --color-button-primary-bg: #e52d2d;
+  --color-button-primary-bg-hover: #ff3c3c;
+  --color-button-primary-bg-pressed: #bf221e;
+  --color-button-primary-bg-focus: #e52d2d;
+  --color-button-primary-bg-disabled: #dbdbdb;
+
+  --color-button-neutral-bg: #c5cbd5;
+  --color-button-neutral-bg-disabled: #eef0f3;
+
+  /* shadow */
+  --color-shadow-1: #a5a9b04d;
+  --color-shadow-2: #c7c1a84d;
+}

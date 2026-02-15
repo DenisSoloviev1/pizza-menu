@@ -1,0 +1,92 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+play_sound() {
+    local sound_file="$1"
+    
+    if [ -z "$sound_file" ] || [ ! -f "$sound_file" ]; then
+        echo -e "\a"    # системный beep, если файла нет
+        return
+    fi
+
+    case "$(uname)" in
+        Darwin) 
+            afplay "$sound_file" &
+            local pid=$!
+            sleep 2
+            kill "$pid" 2>/dev/null || true
+            ;;
+        Linux) 
+            mpg123 -q "$sound_file" &
+            local pid=$!
+            sleep 2
+            kill "$pid" 2>/dev/null || true
+            ;;
+        MINGW*|MSYS*|CYGWIN*)
+            if command -v powershell >/dev/null 2>&1; then
+                powershell -WindowStyle Hidden -Command "\
+                    Add-Type -AssemblyName System.Windows.Forms; \
+                    \$sound = New-Object System.Media.SoundPlayer '$sound_file'; \
+                    \$sound.PlaySync()\
+                " 2>/dev/null
+            else
+                start "" "$sound_file" 2>/dev/null &
+                sleep 2
+            fi
+            ;;
+        *)
+            # для других систем — просто beep
+            echo -e "\a"
+            ;;
+    esac
+}
+
+echo '🔥 Проверка запущена. Готовьтесь к суду.'
+
+npm run format:check ||
+(
+    echo '🚨🚔 ОСТАНОВИСЬ, ПРЕСТУПНИК ФОРМАТИРОВАНИЯ! 🚔🚨
+            Твои пробелы — вне закона!
+            Запусти: npm run format
+            Потом попробуй снова, бунтарь.'
+    play_sound "$(dirname -- "$0")/error-sound.wav"
+    false;
+)
+
+npm run lint:check ||
+(
+       echo '🧐📜 ESLint активировал режим СУДЬИ 📜🧐
+            "Я — ЗАКОН!" 
+            Исправь нарушения, смертный, или commit будет казнён.'
+    play_sound "$(dirname -- "$0")/error-sound.wav"
+    false;
+)
+
+npm run check-types ||
+(
+   echo '🦆❌ TypeScript кричит: "ЭТО НЕ УТКА!" 🦆❌
+            Ты пытался присвоить string к number?
+            Это не типобезопасно, это ТИПОУБИЙСТВО.
+            Исправь или будешь жить в undefined.'
+    play_sound "$(dirname -- "$0")/error-sound.wav"
+    false;
+)
+
+echo '😸 ... Alright.... Code looks good to me... Trying to build now. 🤔'
+
+npm run build ||
+(
+    echo '💥🔥 БИЛД УПАЛ. ПОВТОРЯЮ: БИЛД УПАЛ. 🔥💥
+            Это не дрель. Это конец.
+            Проверь логи. Вызови шамана. Перезагрузи матрицу.'
+    play_sound "$(dirname -- "$0")/error-sound.wav"
+    false;
+)
+
+echo '🎉🎊 ВАУ. Ты... прошёл? Серьёзно? 🎊🎉
+        Даже я не верил. Но ладно...
+        Коммичу. Только не роняй прод.'
+
+play_sound "$(dirname -- "$0")/success-sound.wav"
+
+# npx lint-staged
