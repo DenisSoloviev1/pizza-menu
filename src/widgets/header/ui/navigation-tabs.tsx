@@ -1,10 +1,10 @@
 'use client';
 
-import { siteConfig } from '@/shared/config';
-import { text } from '@/shared/ui/primitives';
 import { Tab, Tabs } from '@heroui/react';
 import clsx from 'clsx';
 import { usePathname } from 'next/navigation';
+
+import { siteConfig } from '@/shared/config';
 
 export const NavigationTabs = () => {
   const pathname = usePathname();
@@ -12,6 +12,7 @@ export const NavigationTabs = () => {
   return (
     <ul className='h-full basis-1/5 items-center px-0 sm:flex'>
       <Tabs
+        disableCursorAnimation
         aria-label='Navigation tabs'
         classNames={{
           base: 'h-full',
@@ -23,7 +24,6 @@ export const NavigationTabs = () => {
             'group-data-[hover=true]:text-foreground-accent',
           ),
         }}
-        disableCursorAnimation
         items={siteConfig.navItems}
         selectedKey={pathname?.split('#')[1]}
       >

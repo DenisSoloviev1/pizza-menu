@@ -21,6 +21,7 @@ export const siteConfig = {
   ],
   contacts: {
     tel: '+7 (918) 432-65-87',
+    inst: '@pizzamenu',
     workingHours: 'Ежедневно с 9:00 до 23:00',
   },
 };

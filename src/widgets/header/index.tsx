@@ -1,11 +1,13 @@
 'use client';
 
-import { appRouting } from '@/shared/config';
-import { Icon } from '@/shared/ui/icon';
 import { Link, Navbar, NavbarBrand, NavbarContent } from '@heroui/react';
+
 import { NavigationTabs } from './ui/navigation-tabs';
 import { Constacts } from './ui/contacts';
 import { Cart } from './ui/cart';
+
+import { Icon } from '@/shared/ui/icon';
+import { appRouting } from '@/shared/config';
 
 export const Header = () => {
   return (

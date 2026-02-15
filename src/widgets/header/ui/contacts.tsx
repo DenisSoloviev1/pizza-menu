@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { siteConfig } from '@/shared/config';
 import { Icon } from '@/shared/ui/icon';
 import { description, text } from '@/shared/ui/primitives';
+import { Typography } from '@/shared/ui/typography';
 
 export const Constacts = () => {
   return (
@@ -11,14 +12,17 @@ export const Constacts = () => {
       <Icon name='PhoneIcon' size={40} />
       <div className='flex flex-col'>
         <Link
-          href={`tel:${siteConfig.contacts.tel}`}
           className={text({ size: 'l', weight: 900, family: 'alegreya' })}
+          href={`tel:${siteConfig.contacts.tel}`}
         >
           {siteConfig.contacts.tel}
         </Link>
-        <span className={clsx(description(), 'text-foreground-neutral')}>
+        <Typography
+          as='span'
+          className={clsx(description(), 'text-foreground-neutral')}
+        >
           {siteConfig.contacts.workingHours}
-        </span>
+        </Typography>
       </div>
     </div>
   );

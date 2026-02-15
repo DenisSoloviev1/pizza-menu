@@ -36,3 +36,8 @@
   --color-shadow-1: #a5a9b04d;
   --color-shadow-2: #c7c1a84d;
 }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}

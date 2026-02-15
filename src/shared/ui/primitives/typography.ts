@@ -4,11 +4,11 @@ export const heading = tv({
   base: ['font-alegreya', 'font-extrabold', 'leading-[1.25]'],
   variants: {
     size: {
-      1: 'text-[40px] md:text-[52px] xl:text-[72px] font-black',
-      2: 'text-[28px] md:text-[40px] xl:text-[52px] font-black',
-      3: 'text-[20px] md:text-[24px] xl:text-[32px]',
-      4: 'text-[18px] md:text-[20px] xl:text-[24px]',
-      5: 'text-[16px] md:text-[18px] xl:text-[20px]',
+      1: 'text-[40px] md:text-[52px] lg:text-[72px] font-black',
+      2: 'text-[28px] md:text-[40px] lg:text-[52px] font-black',
+      3: 'text-[20px] md:text-[24px] lg:text-[32px]',
+      4: 'text-[18px] md:text-[20px] lg:text-[24px]',
+      5: 'text-[16px] md:text-[18px] lg:text-[20px]',
     },
     fullWidth: {
       true: 'w-full block',
@@ -40,7 +40,7 @@ export const description = tv({
   base: ['font-roboto', 'font-normal', 'leading-[1.5]'],
   variants: {
     size: {
-      s: 'text-[11px] md:text-[12px] xl:text-[12px]',
+      s: 'text-[11px] md:text-[12px] lg:text-[12px]',
     },
     align: {
       start: '',
@@ -61,8 +61,8 @@ export const text = tv({
   base: ['font-roboto', 'font-normal', 'leading-[1.5]'],
   variants: {
     size: {
-      l: 'text-[16px] md:text-[18px] xl:text-[24px]',
-      m: 'text-[12px] md:text-[14px] xl:text-[14px]',
+      l: 'text-[16px] md:text-[18px] lg:text-[24px]',
+      m: 'text-[12px] md:text-[14px] lg:text-[14px]',
     },
     align: {
       start: '',

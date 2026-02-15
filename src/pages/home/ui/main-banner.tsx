@@ -1,12 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-
-import { heading, text, Typography } from '@/shared/ui/typography';
 import { Button } from '@heroui/react';
-import { customButton } from '@/shared/ui/primitives';
 import Link from 'next/link';
 import clsx from 'clsx';
+
+import { customButton } from '@/shared/ui/primitives';
+import { heading, text, Typography } from '@/shared/ui/typography';
 
 export const MainBanner = () => {
   return (
@@ -24,10 +24,11 @@ export const MainBanner = () => {
         </Button>
       </div>
       <Image
-        src={'/images/main-banner.webp'}
         alt='Основной баннер'
-        width={900}
         height={500}
+        loading='eager'
+        src={'/images/main-banner.webp'}
+        width={900}
       />
     </section>
   );
