@@ -8,6 +8,7 @@ export const customButton = tv({
     'gap-1',
     'w-fit',
     'text-[16px] md:text-[18px]',
+    'uppercase',
     'font-black',
     'leading-[1]',
     'font-alegreya',
@@ -20,7 +21,7 @@ export const customButton = tv({
     color: {
       primary: [
         'bg-[var(--color-button-primary-bg)]',
-        'text-[var(--color-foreground)]',
+        'text-[var(--color-foreground-inverted)]',
         'hover:bg-[var(--color-button-primary-bg-hover)]',
         'focus:bg-[var(--color-button-primary-bg-focus)]',
         'active:bg-[var(--color-button-primary-bg-pressed)]',
@@ -30,6 +31,12 @@ export const customButton = tv({
         'text-[var(--color-foreground-neutral)]',
         'hover:bg-[var(--color-button-neutral-bg)]/70',
       ],
+    },
+    size: {
+      s: 'text-[12px] px-2 py-1.5 min-h-7',
+      m: 'text-[14px] px-3 py-2 min-h-9',
+      l: 'text-[16px] px-4 py-3 min-h-12',
+      xl: 'text-[24px] px-16 py-4 min-h-15',
     },
     disabled: {
       true: '',

@@ -8,8 +8,8 @@ const config = {
   ],
   theme: {
     fontFamily: {
-      roboto: ['var(--font-roboto-sans)'],
-      alegreya: ['var(--font-alegreya-serif)'],
+      roboto: ['var(--font-roboto)'],
+      alegreya: ['var(--font-alegreya)'],
     },
     extend: {},
   },

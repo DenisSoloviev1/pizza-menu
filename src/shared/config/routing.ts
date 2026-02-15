@@ -1,4 +1,4 @@
-export const APP_ROUTING = {
+export const appRouting = {
   main: '/',
 
   // остальные константы путей

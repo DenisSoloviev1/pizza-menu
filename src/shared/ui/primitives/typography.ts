@@ -74,6 +74,11 @@ export const text = tv({
       500: 'font-medium',
       600: 'font-semibold',
       700: 'font-bold',
+      900: 'font-black',
+    },
+    family: {
+      roboto: 'font-roboto',
+      alegreya: 'font-alegreya',
     },
   },
   defaultVariants: {

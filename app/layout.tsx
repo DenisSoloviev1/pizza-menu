@@ -7,10 +7,11 @@ import { Providers } from './providers';
 import { mainFont, headingFont } from '@/app/styles/fonts';
 import '@/app/styles/globals.css';
 
+import { siteConfig } from '@/shared/config';
+
 export const metadata: Metadata = {
-  title: 'Pizza Menu',
-  description:
-    'Бесплатная и быстрая доставка за час в любое удобное для вас время',
+  title: siteConfig.name,
+  description: siteConfig.description,
   icons: {
     icon: '/favicon.ico',
   },
@@ -32,7 +33,7 @@ export default function RootLayout({
       <body
         className={clsx(
           'min-h-dvh',
-          'text-foreground antialiased',
+          'text-foreground bg-page antialiased',
           mainFont.variable,
           headingFont.variable,
         )}

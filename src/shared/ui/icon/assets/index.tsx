@@ -5,8 +5,8 @@ export type IconSvgProps = SVGProps<SVGSVGElement> & {
 };
 
 export const LogoIcon: FC<IconSvgProps> = ({
-  size = 16,
-  width,
+  size,
+  width = 182,
   height,
   ...props
 }: IconSvgProps) => (

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import clsx from 'clsx';
 import { Button } from '@heroui/button';
 
-import { APP_ROUTING } from '@/shared/config/routing';
+import { appRouting } from '@/shared/config';
 import { heading, text, Typography } from '@/shared/ui/typography';
 
 export const NotFoundPage: FC = () => {
@@ -25,7 +25,7 @@ export const NotFoundPage: FC = () => {
           as={Link}
           className='max-w-max'
           color='primary'
-          href={APP_ROUTING.main}
+          href={appRouting.main}
           size='lg'
         >
           Главная
